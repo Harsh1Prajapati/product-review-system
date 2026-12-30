@@ -1,2 +1,8 @@
 node_modules/
+build/
+coverage/
 .env
+.env.local
+*.sqlite
+npm-debug.log*
+.DS_Store

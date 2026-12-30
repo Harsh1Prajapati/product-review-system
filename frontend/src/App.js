@@ -4,12 +4,11 @@ import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { FaStar, FaEdit, FaTrash } from 'react-icons/fa';
 
-const API_URL = 'http://localhost:5000/api/reviews';
+const API_URL = `${process.env.REACT_APP_API_URL || 'http://localhost:5000'}/api/reviews`;
 
 function App() {
   const [reviews, setReviews] = useState([]);
   const [averageRating, setAverageRating] = useState(0);
-  const [viewProductId, setViewProductId] = useState(1);
   
   // Modals State
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -232,7 +231,7 @@ function App() {
                 <input type="text" name="username" value={formData.username} onChange={handleInputChange} required placeholder="Enter your name" style={{ width: '100%', padding: '8px', border: '1px solid #ccc', borderRadius: '5px', boxSizing: 'border-box' }} />
               </div>
 
-              {/* NEW INTERACTIVE STAR RATING SELECTION */}
+              {/* Star rating */}
               <div style={{ marginBottom: '15px' }}>
                 <label style={{ display: 'block', marginBottom: '5px', fontWeight: 'bold', fontSize: '14px' }}>Rating <span style={{color: 'red'}}>*</span></label>
                 <div style={{ display: 'flex', gap: '8px' }}>
