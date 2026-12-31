@@ -1,8 +1,6 @@
 node_modules/
-build/
-coverage/
+dist/
 .env
-.env.local
 *.sqlite
-npm-debug.log*
+*.sqlite-*
 .DS_Store
